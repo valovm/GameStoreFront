@@ -1,0 +1,31 @@
+{
+  "name": "game-store-front",
+  "version": "1.0.0",
+  "description": "GameStore frontend — Nuxt 3 (SSR) + PrimeVue, passwordless OTP auth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@primevue/themes": "^4.2.5",
+    "axios": "^1.7.9",
+    "primeflex": "^4.0.0",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.2.5",
+    "vue": "^3.5.13",
+    "vue-i18n": "^10.0.5"
+  },
+  "devDependencies": {
+    "@pinia/nuxt": "^0.9.0",
+    "@primevue/nuxt-module": "^4.2.5",
+    "nuxt": "^3.15.0",
+    "pinia": "^2.3.0",
+    "typescript": "^5.5.3",
+    "vue-tsc": "^2.2.0"
+  }
+}

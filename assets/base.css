@@ -1,0 +1,14 @@
+/* Base document defaults only — no component styling.
+   PrimeVue's theme sets no document font-family, so without this the page falls
+   back to the browser serif default (Times New Roman). This just establishes the
+   sans-serif stack the whole app (and all PrimeVue components) inherits, plus the
+   edge-to-edge body reset the Toolbar header/footer rely on. */
+html {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
