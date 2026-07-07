@@ -1,8 +1,10 @@
 import { createHttpClient } from '@/infrastructure/api/http-client'
 import { HttpAuthGateway } from '@/infrastructure/api/http-auth-gateway'
+import { HttpPaymentGateway } from '@/infrastructure/api/http-payment-gateway'
 import { LocalSessionStorage } from '@/infrastructure/storage/local-session-storage'
 import { AuthService } from '@/application/services/auth.service'
 import { OtpCooldownService } from '@/application/services/otp-cooldown.service'
+import { PaymentService } from '@/application/services/payment.service'
 import { useAuthStore } from '@/stores/auth.store'
 
 /**
@@ -28,15 +30,18 @@ export default defineNuxtPlugin((nuxtApp) => {
   const gateway = new HttpAuthGateway(httpClient)
   const authService = new AuthService(gateway, storage, store)
   const otpCooldown = new OtpCooldownService()
+  const paymentService = new PaymentService(new HttpPaymentGateway(httpClient))
 
   nuxtApp.provide('authService', authService)
   nuxtApp.provide('otpCooldown', otpCooldown)
+  nuxtApp.provide('paymentService', paymentService)
 })
 
 declare module '#app' {
   interface NuxtApp {
     $authService: AuthService
     $otpCooldown: OtpCooldownService
+    $paymentService: PaymentService
   }
 }
 
@@ -44,5 +49,6 @@ declare module 'vue' {
   interface ComponentCustomProperties {
     $authService: AuthService
     $otpCooldown: OtpCooldownService
+    $paymentService: PaymentService
   }
 }

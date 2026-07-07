@@ -28,7 +28,9 @@ export const ru = {
     subtitle: 'Вход без пароля — по коду из письма',
     email: {
       label: 'Электронная почта',
-      placeholder: 'you@example.com',
+      // `@` is escaped via literal interpolation — vue-i18n treats a bare `@`
+      // as its linked-message syntax, which would fail to compile.
+      placeholder: "you{'@'}example.com",
       submit: 'Получить код',
       hint: 'Пришлём 6-значный код на этот адрес',
     },
@@ -49,6 +51,21 @@ export const ru = {
     memberSince: 'В GameStore с',
     balance: 'Баланс',
     logout: 'Выйти',
+  },
+  topup: {
+    add: 'Пополнить баланс',
+    title: 'Пополнение баланса',
+    amountLabel: 'Сумма пополнения',
+    pay: 'Оплатить',
+    processing: 'Платёж обрабатывается…',
+    processingHint: 'Завершите оплату в открывшемся окне платёжной системы.',
+    reopen: 'Открыть окно оплаты снова',
+    back: 'Вернуться назад',
+    success: 'Баланс успешно пополнен',
+    newBalance: 'Новый баланс',
+    close: 'Закрыть',
+    retry: 'Попробовать ещё раз',
+    error: 'Не удалось выполнить платёж. Попробуйте ещё раз.',
   },
   errors: {
     [AuthErrorCode.InvalidCode]: 'Неверный код. Проверьте и попробуйте снова.',

@@ -20,6 +20,7 @@ const emit = defineEmits<{
   brand: []
   login: []
   logout: []
+  topup: []
 }>()
 
 const { t } = useI18n()
@@ -34,15 +35,26 @@ const { t } = useI18n()
     </template>
 
     <template #end>
-      <div class="flex align-items-center gap-2">
+      <div class="flex align-items-center gap-3">
         <template v-if="authenticated">
-          <AmountDisplay v-if="balance" :value="balance" />
+          <div v-if="balance" class="flex align-items-center gap-1">
+
+            <Button
+              rounded
+              outlined
+              size="small"
+              icon="pi pi-plus"
+              :aria-label="t('topup.add')"
+              :title="t('topup.add')"
+              @click="emit('topup')"
+            />
+            <AmountDisplay :value="balance" />
+          </div>
           <Chip v-if="userEmail" :label="userEmail" icon="pi pi-user" />
           <Button
             severity="secondary"
             text
             icon="pi pi-sign-out"
-            :label="t('nav.logout')"
             @click="emit('logout')"
           />
         </template>

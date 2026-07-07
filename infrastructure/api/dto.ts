@@ -34,6 +34,22 @@ export interface VerifyOtpDto {
   code: string
 }
 
+/** Billing: create-payment request body. `amount` is a number per the contract. */
+export interface TopUpRequestDto {
+  amount: number
+  currency: string
+}
+
+/** Billing: a payment intent. */
+export interface PaymentDto {
+  id: number
+  amount: string
+  currency: string
+  status: 'pending' | 'succeeded' | 'failed'
+  reference: string
+  confirmation_url?: string | null
+}
+
 /** Every backend failure shares this envelope. */
 export interface ApiErrorDto {
   error: {

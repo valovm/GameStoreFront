@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import Toast from 'primevue/toast'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
+import TopUpDialog from '@/components/balance/TopUpDialog.vue'
 import { useAuth } from '@/composables/use-auth'
 
 // Smart shell: wires the dumb header/footer to Nuxt routing and the auth facade,
@@ -14,6 +15,8 @@ const { user, isAuthenticated, logout } = useAuth()
 const showLogin = computed(() => route.name !== 'login')
 const userEmail = computed(() => user.value?.email ?? null)
 const userBalance = computed(() => user.value?.balance ?? null)
+
+const topUpVisible = ref(false)
 
 function goHome(): void {
   navigateTo('/')
@@ -41,6 +44,7 @@ async function onLogout(): Promise<void> {
       @brand="goHome"
       @login="goLogin"
       @logout="onLogout"
+      @topup="topUpVisible = true"
     />
 
     <main class="flex-1 flex">
@@ -48,5 +52,7 @@ async function onLogout(): Promise<void> {
     </main>
 
     <AppFooter />
+
+    <TopUpDialog v-model:visible="topUpVisible" />
   </div>
 </template>
