@@ -50,6 +50,22 @@ export interface PaymentDto {
   confirmation_url?: string | null
 }
 
+/** Billing: purchase (balance debit) request body. `amount` is a number. */
+export interface PurchaseRequestDto {
+  amount: number
+  currency: string
+  code?: string
+}
+
+/** Billing: a signed ledger entry. */
+export interface BalanceTransactionDto {
+  id: number
+  amount: string
+  currency: string
+  kind: 'deposit' | 'purchase'
+  created_at: string
+}
+
 /** Every backend failure shares this envelope. */
 export interface ApiErrorDto {
   error: {

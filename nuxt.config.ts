@@ -29,10 +29,10 @@ export default defineNuxtConfig({
     },
   },
 
-  // Public/SEO routes render on the server; authenticated routes are client-only
-  // (session lives in localStorage, invisible to the server).
+  // Public/SEO routes render on the server (the landing at /); authenticated
+  // routes are client-only (session lives in localStorage, invisible to the server).
   routeRules: {
-    '/': { ssr: false },
+    '/play': { ssr: false },
   },
 
   // Replaces the old Vite proxy: forward /api to the backend during dev.
@@ -47,7 +47,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'GameStore',
-      htmlAttrs: { lang: 'ru' },
+      // `app-dark` is the PrimeVue darkModeSelector — set on <html> so dark is
+      // the default theme (SSR + client, no flash).
+      htmlAttrs: { lang: 'ru', class: 'app-dark' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },

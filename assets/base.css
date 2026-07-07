@@ -9,6 +9,19 @@ html {
   line-height: 1.5;
 }
 
+/* Centered max-width layout container — PrimeFlex has no wide container utility
+   (its max-w-* tops out at 30rem), so this is the one reusable primitive for it. */
+.container {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+}
+
 body {
   margin: 0;
+  /* Bind page background + base text colour to the theme tokens so everything
+     outside PrimeVue components (headings, section backgrounds) follows the
+     active light/dark theme too. */
+  background: var(--p-content-background);
+  color: var(--p-text-color);
 }

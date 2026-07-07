@@ -1,7 +1,8 @@
 /**
- * Internal, backend-agnostic error codes. The infrastructure layer maps the
- * backend's wire codes (`otp_invalid`, `unauthorized`, …) onto these, so the
- * rest of the app — and the i18n dictionary — never references API strings.
+ * Internal, backend-agnostic error codes — the app-wide error registry (name
+ * kept for history; covers auth AND billing). The infrastructure layer maps the
+ * backend's wire codes (`otp_invalid`, `insufficient_funds`, …) onto these, so
+ * the rest of the app — and the i18n dictionary — never references API strings.
  */
 export enum AuthErrorCode {
   /** The submitted OTP code is wrong. */
@@ -18,6 +19,16 @@ export enum AuthErrorCode {
   Validation = 'Validation',
   /** Missing/invalid/expired session token. */
   Unauthorized = 'Unauthorized',
+  // --- billing ---
+  /** Balance does not cover the requested debit. */
+  InsufficientFunds = 'InsufficientFunds',
+  /** Payment/purchase currency does not match the account currency. */
+  CurrencyMismatch = 'CurrencyMismatch',
+  /** Amount is not a valid positive value. */
+  InvalidAmount = 'InvalidAmount',
+  /** Referenced payment does not exist for this user. */
+  PaymentNotFound = 'PaymentNotFound',
+  // ---
   /** The request never reached the backend (network/proxy failure). */
   Network = 'Network',
   /** Anything we did not explicitly map. */

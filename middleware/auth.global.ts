@@ -17,6 +17,6 @@ export default defineNuxtRouteMiddleware((to) => {
     return navigateTo('/login')
   }
   if (to.meta.guestOnly && authed) {
-    return navigateTo('/')
+    return navigateTo('/play')
   }
 })

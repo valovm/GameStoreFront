@@ -16,6 +16,7 @@ const { t } = useI18n()
       <circle cx="21" cy="15.5" r="1.4" fill="var(--p-primary-color, #6366f1)" />
       <circle cx="23" cy="17.5" r="1.4" fill="var(--p-primary-color, #6366f1)" />
     </svg>
-    <span class="text-xl font-bold">{{ t('brand.name') }}</span>
+    <!-- wordmark hidden on the smallest screens; the glyph always shows -->
+    <span class="text-xl font-bold hidden sm:inline">{{ t('brand.name') }}</span>
   </span>
 </template>

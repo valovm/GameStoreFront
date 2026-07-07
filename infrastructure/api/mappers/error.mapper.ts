@@ -10,6 +10,11 @@ const CODE_MAP: Record<string, AuthErrorCode> = {
   otp_throttled: AuthErrorCode.Throttled,
   validation_failed: AuthErrorCode.Validation,
   unauthorized: AuthErrorCode.Unauthorized,
+  // billing
+  insufficient_funds: AuthErrorCode.InsufficientFunds,
+  currency_mismatch: AuthErrorCode.CurrencyMismatch,
+  invalid_amount: AuthErrorCode.InvalidAmount,
+  payment_not_found: AuthErrorCode.PaymentNotFound,
 }
 
 /** Type guard for the backend's error envelope. */

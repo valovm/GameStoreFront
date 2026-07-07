@@ -62,7 +62,7 @@ async function onVerify(code: string): Promise<void> {
   errorCode.value = null
   try {
     await auth.verifyOtp(email.value, code)
-    await navigateTo('/')
+    await navigateTo('/play')
   } catch (error) {
     errorCode.value = authErrorCodeOf(error)
   } finally {

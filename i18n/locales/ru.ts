@@ -19,6 +19,45 @@ export const ru = {
     login: 'Войти',
     logout: 'Выйти',
     account: 'Кабинет',
+    play: 'Играть',
+  },
+  landing: {
+    hero: {
+      title: 'Играй. Развлекайся. Побеждай.',
+      subtitle: 'GameStore собирает лучшие игры и проводит турниры каждую неделю.',
+      cta: 'Начать играть',
+    },
+    games: {
+      title: 'Коллекция хороших игр',
+      subtitle: 'Мы отбираем только то, во что действительно хочется играть.',
+      curated: {
+        title: 'Отобранные игры',
+        text: 'Каждый тайтл проходит наш придирчивый отбор.',
+      },
+      fresh: {
+        title: 'Новинки каждую неделю',
+        text: 'Свежие релизы появляются регулярно.',
+      },
+      anywhere: {
+        title: 'Играй где угодно',
+        text: 'Десктоп, планшет, телефон — всё адаптивно.',
+      },
+    },
+    tournaments: {
+      title: 'Турниры и призы',
+      subtitle: 'Соревнуйся с игроками, поднимайся в рейтинге и забирай награды.',
+      stat1: '120+',
+      stat1label: 'турниров проведено',
+      stat2: '5 000+',
+      stat2label: 'игроков в сообществе',
+      stat3: '24/7',
+      stat3label: 'игры онлайн',
+    },
+    cta: {
+      title: 'Готов начать?',
+      subtitle: 'Заходи, пополняй баланс и погружайся в игру.',
+      button: 'Войти и играть',
+    },
   },
   footer: {
     copyright: '© {year} GameStore. Все права защищены.',
@@ -75,8 +114,25 @@ export const ru = {
     [AuthErrorCode.Throttled]: 'Слишком часто. Подождите перед повторной отправкой.',
     [AuthErrorCode.Validation]: 'Проверьте правильность введённых данных.',
     [AuthErrorCode.Unauthorized]: 'Сессия недействительна. Войдите заново.',
+    [AuthErrorCode.InsufficientFunds]: 'Недостаточно средств на балансе.',
+    [AuthErrorCode.CurrencyMismatch]: 'Валюта не совпадает с валютой счёта.',
+    [AuthErrorCode.InvalidAmount]: 'Некорректная сумма.',
+    [AuthErrorCode.PaymentNotFound]: 'Платёж не найден.',
     [AuthErrorCode.Network]: 'Нет связи с сервером. Проверьте подключение.',
     [AuthErrorCode.Unknown]: 'Что-то пошло не так. Попробуйте позже.',
+  },
+  purchase: {
+    demoTitle: 'Игровой магазин (демо)',
+    demoHint: 'Игра вызывает метод покупки — проект списывает с баланса.',
+    buy: 'Купить',
+    chargedTitle: 'Покупка совершена',
+    charged: 'Списано {amount}',
+    declinedTitle: 'Покупка отклонена',
+    items: {
+      sword: 'Меч героя',
+      shield: 'Щит стража',
+      potion: 'Зелье здоровья',
+    },
   },
 }
 

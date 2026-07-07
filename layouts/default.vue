@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import Toast from 'primevue/toast'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
+import AppBackground from '@/components/layout/AppBackground.vue'
 import TopUpDialog from '@/components/balance/TopUpDialog.vue'
 import { useAuth } from '@/composables/use-auth'
 
@@ -26,6 +27,10 @@ function goLogin(): void {
   navigateTo('/login')
 }
 
+function goPlay(): void {
+  navigateTo('/play')
+}
+
 async function onLogout(): Promise<void> {
   logout()
   await navigateTo('/login')
@@ -34,6 +39,7 @@ async function onLogout(): Promise<void> {
 
 <template>
   <div class="flex flex-column min-h-screen">
+    <AppBackground />
     <Toast position="top-right" />
 
     <AppHeader
@@ -45,6 +51,7 @@ async function onLogout(): Promise<void> {
       @login="goLogin"
       @logout="onLogout"
       @topup="topUpVisible = true"
+      @play="goPlay"
     />
 
     <main class="flex-1 flex">

@@ -4,6 +4,12 @@ import { ru, type MessageSchema } from './locales/ru'
 export const DEFAULT_LOCALE = 'ru'
 
 /**
+ * Currency used only as a fallback before the account balance is loaded. The
+ * authoritative currency always comes from the backend account (`balance_currency`).
+ */
+export const DEFAULT_CURRENCY = 'RUB'
+
+/**
  * Date/number formatting is delegated to vue-i18n (Intl under the hood), so
  * components format `createdAt` and monetary amounts via `d()` / `n()` rather
  * than hand-rolled formatting.

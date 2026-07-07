@@ -10,6 +10,7 @@ import AmountDisplay from '@/components/common/AmountDisplay.vue'
 import { useAuth } from '@/composables/use-auth'
 import { usePayment } from '@/composables/use-payment'
 import { errorKeyOf } from '@/composables/use-i18n-error'
+import { DEFAULT_CURRENCY } from '@/i18n'
 import { PaymentStatus } from '@/domain/models/payment'
 
 // Smart container for the top-up flow. Owns the phase machine, the 1s status
@@ -29,7 +30,7 @@ const errorText = ref('')
 const paymentId = ref<number | null>(null)
 const confirmationUrl = ref<string | null>(null)
 
-const currency = computed(() => user.value?.balance.currency ?? 'USD')
+const currency = computed(() => user.value?.balance.currency ?? DEFAULT_CURRENCY)
 
 let pollTimer: number | undefined
 let paymentWindow: Window | null = null
