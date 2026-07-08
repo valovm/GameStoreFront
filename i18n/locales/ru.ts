@@ -11,6 +11,10 @@ export const ru = {
     loading: 'Загрузка…',
     retry: 'Повторить',
   },
+  // Labels for non-ISO (game) currencies that Intl can't format.
+  currency: {
+    CREDITS: '🪙',
+  },
   brand: {
     name: 'GameStore',
     tagline: 'Магазин игр',
@@ -94,7 +98,8 @@ export const ru = {
   topup: {
     add: 'Пополнить баланс',
     title: 'Пополнение баланса',
-    amountLabel: 'Сумма пополнения',
+    amountLabel: 'Сумма пополнения, ₽',
+    willGet: 'Вы получите',
     pay: 'Оплатить',
     processing: 'Платёж обрабатывается…',
     processingHint: 'Завершите оплату в открывшемся окне платёжной системы.',
@@ -120,6 +125,12 @@ export const ru = {
     [AuthErrorCode.PaymentNotFound]: 'Платёж не найден.',
     [AuthErrorCode.Network]: 'Нет связи с сервером. Проверьте подключение.',
     [AuthErrorCode.Unknown]: 'Что-то пошло не так. Попробуйте позже.',
+  },
+  game: {
+    loading: 'Загрузка игры…',
+    insufficientTitle: 'Недостаточно средств',
+    insufficient: 'Пополните баланс, чтобы продолжить.',
+    failedTitle: 'Покупка не прошла',
   },
   purchase: {
     demoTitle: 'Игровой магазин (демо)',

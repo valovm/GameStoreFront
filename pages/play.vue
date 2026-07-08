@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import DemoStore from '@/components/game/DemoStore.vue'
+import GameShopDefense from '@/components/game/GameShopDefense.vue'
 
-// Protected app area. Client-only (routeRules ssr:false); the middleware guards it.
+// Protected game area. Client-only (routeRules ssr:false); the middleware guards it.
 definePageMeta({ requiresAuth: true })
 </script>
 
 <template>
-  <div class="flex-1 flex align-items-center justify-content-center p-4">
-    <div class="w-full max-w-26rem">
-      <DemoStore />
-    </div>
+  <div class="flex-1 flex">
+    <GameShopDefense class="flex-1" />
   </div>
 </template>

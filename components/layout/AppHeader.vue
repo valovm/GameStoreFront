@@ -28,15 +28,16 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <Toolbar :pt="{ start: { class: 'flex-1' } }">
+    <Toolbar>
       <template #start>
-        <div class="container flex align-items-center justify-content-between gap-3">
-          <span class="cursor-pointer" @click="emit('brand')">
-            <AppLogo />
-          </span>
+        <span class="cursor-pointer" @click="emit('brand')">
+          <AppLogo />
+        </span>
+      </template>
 
-          <div class="flex align-items-center gap-2 sm:gap-3">
-            <template v-if="authenticated">
+      <template #end>
+        <div class="flex align-items-center gap-2 sm:gap-3">
+          <template v-if="authenticated">
             <Button
               text
               size="small"
@@ -45,7 +46,6 @@ const { t } = useI18n()
               @click="emit('play')"
             />
             <div v-if="balance" class="flex align-items-center gap-1">
-
               <Button
                 rounded
                 outlined
@@ -65,13 +65,12 @@ const { t } = useI18n()
               @click="emit('logout')"
             />
           </template>
-            <Button
-              v-else-if="showLogin"
-              icon="pi pi-sign-in"
-              :label="t('nav.login')"
-              @click="emit('login')"
-            />
-          </div>
+          <Button
+            v-else-if="showLogin"
+            icon="pi pi-sign-in"
+            :label="t('nav.login')"
+            @click="emit('login')"
+          />
         </div>
       </template>
     </Toolbar>

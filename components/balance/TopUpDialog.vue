@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
@@ -10,7 +10,7 @@ import AmountDisplay from '@/components/common/AmountDisplay.vue'
 import { useAuth } from '@/composables/use-auth'
 import { usePayment } from '@/composables/use-payment'
 import { errorKeyOf } from '@/composables/use-i18n-error'
-import { DEFAULT_CURRENCY } from '@/i18n'
+import { TOPUP_INPUT_CURRENCY } from '@/constants/currency'
 import { PaymentStatus } from '@/domain/models/payment'
 
 // Smart container for the top-up flow. Owns the phase machine, the 1s status
@@ -29,8 +29,6 @@ const creating = ref(false)
 const errorText = ref('')
 const paymentId = ref<number | null>(null)
 const confirmationUrl = ref<string | null>(null)
-
-const currency = computed(() => user.value?.balance.currency ?? DEFAULT_CURRENCY)
 
 let pollTimer: number | undefined
 let paymentWindow: Window | null = null
@@ -64,7 +62,8 @@ async function onSubmit(amount: string): Promise<void> {
   // its URL is set once the backend returns the confirmation link.
   paymentWindow = window.open('', '_blank')
   try {
-    const p = await payment.createTopUp(amount, currency.value)
+    // Pay the backend in rubles; it credits the balance itself.
+    const p = await payment.createTopUp(amount, TOPUP_INPUT_CURRENCY)
     paymentId.value = p.id
     confirmationUrl.value = p.confirmationUrl ?? null
     if (p.confirmationUrl) openPaymentWindow(p.confirmationUrl)
@@ -142,12 +141,7 @@ onUnmounted(stopPolling)
     :style="{ width: '26rem', maxWidth: '95vw' }"
   >
     <!-- Step 1: amount -->
-    <TopUpForm
-      v-if="phase === 'form'"
-      :loading="creating"
-      :currency="currency"
-      @submit="onSubmit"
-    />
+    <TopUpForm v-if="phase === 'form'" :loading="creating" @submit="onSubmit" />
 
     <!-- Step 2: payment in progress -->
     <div v-else-if="phase === 'processing'" class="flex flex-column align-items-center gap-3 py-3 text-center">
