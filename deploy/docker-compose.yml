@@ -1,0 +1,32 @@
+# Production stack for a single VPS. Only the Nuxt SSR frontend runs here.
+# The backend runs on the HOST at ${BACKEND_URL} (e.g. http://127.0.0.1:6000,
+# loopback, private), and the public reverse proxy (Nginx + TLS) is managed by
+# you on the host too — see nginx.example.conf.
+#
+#   frontend — Nuxt 3 SSR image built & pushed by .github/workflows/deploy.yml
+#
+# The container uses HOST networking so it can reach the loopback-only backend
+# (${BACKEND_URL}) from the SSR server, and so your host Nginx can reach the
+# frontend on 127.0.0.1:3000. Nitro is bound to 127.0.0.1, so nothing here is
+# exposed publicly — Nginx is the only public entrypoint.
+#
+# Usage on the server:
+#   cp .env.example .env   # then edit (CI writes this automatically)
+#   docker compose pull && docker compose up -d
+
+services:
+  frontend:
+    image: ghcr.io/${GITHUB_OWNER}/game-store-front:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # Share the host network so the SSR server can reach the loopback backend
+    # and Nginx can reach the frontend on 127.0.0.1:3000.
+    network_mode: host
+    environment:
+      NODE_ENV: production
+      # Bind Nitro to loopback only — not exposed publicly under host networking.
+      HOST: 127.0.0.1
+      PORT: "3000"
+      # SSR (server-side) calls reach the backend at this origin. The /api/v1 path
+      # is baked into the app (runtimeConfig.public.apiBase), so only the origin
+      # is configured here. Browser calls stay same-origin via your Nginx.
+      NUXT_BACKEND_URL: ${BACKEND_URL}

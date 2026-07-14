@@ -10,6 +10,15 @@ yarn-error.log*
 
 .vscode/*
 
+# macOS
+.DS_Store
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+deploy/.env
+
 # Nuxt
 .nuxt
 .output

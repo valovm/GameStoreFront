@@ -1,4 +1,4 @@
-name: Build and push image
+name: Build and deploy
 
 on:
   push:
@@ -10,6 +10,7 @@ permissions:
   packages: write
 
 jobs:
+  # 1) Build the Nuxt SSR image and push it to GHCR.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -39,3 +40,54 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # 2) Ship the deploy files to the VPS and roll out the new image.
+  #    All configuration comes from GitHub — no .env is kept on the server;
+  #    it is regenerated from Variables/Secrets on every deploy.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # All SSH/deploy vars & secrets live in the "tgFlow" GitHub Environment.
+    environment: tgFlow
+    steps:
+      - uses: actions/checkout@v4
+
+      # Sync deploy/ (compose file + reference nginx conf) to ${SSH_PATH}.
+      - name: Copy deploy files
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ vars.SSH_PORT || 22 }}
+          source: "deploy/*"
+          target: ${{ vars.SSH_PATH }}
+          strip_components: 1
+
+      # Write .env from GitHub config, log in to GHCR, pull & restart.
+      - name: Roll out
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ACTOR: ${{ github.actor }}
+          GH_OWNER: ${{ github.repository_owner }}
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+          SSH_PATH: ${{ vars.SSH_PATH }}
+        with:
+          host: ${{ vars.SSH_HOST }}
+          username: ${{ vars.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ vars.SSH_PORT || 22 }}
+          envs: GHCR_TOKEN,GH_ACTOR,GH_OWNER,BACKEND_URL,SSH_PATH
+          script: |
+            set -e
+            cd "$SSH_PATH"
+            cat > .env <<EOF
+            GITHUB_OWNER=${GH_OWNER}
+            IMAGE_TAG=latest
+            BACKEND_URL=${BACKEND_URL}
+            EOF
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GH_ACTOR" --password-stdin
+            docker compose pull
+            docker compose up -d
+            docker image prune -f

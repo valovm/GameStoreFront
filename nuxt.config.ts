@@ -1,12 +1,18 @@
 import Aura from '@primevue/themes/aura'
 
+// Backend origin for server-side (SSR) calls. One env var, a whole URL — no
+// port math. Set NUXT_BACKEND_URL in every environment (prod: deploy/.env's
+// BACKEND_URL; dev: your shell / .env). The `/api/v1` path is NOT here — it
+// lives once in runtimeConfig.public.apiBase (below), reused by client & server.
+const BACKEND_URL = process.env.NUXT_BACKEND_URL
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
 
   modules: ['@pinia/nuxt', '@primevue/nuxt-module'],
 
-  // Backend listens on :3000 — Nuxt's default port too, so move dev off it.
+  // Pin the dev server port (backend is on :6000, see BACKEND_URL above).
   devServer: { port: 5180 },
 
   css: ['@/assets/base.css', 'primeicons/primeicons.css', 'primeflex/primeflex.css'],
@@ -21,10 +27,11 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Server-side calls hit the backend directly (no proxy on the server).
-    apiInternalBase: 'http://localhost:3000/api/v1',
+    // Server-side calls hit the backend directly at this origin (+ apiBase path).
+    backendUrl: BACKEND_URL,
     public: {
-      // Client-side calls go through the dev proxy / same-origin gateway below.
+      // The single API path. Client uses it same-origin; the server prefixes it
+      // with backendUrl. Change the version here and both sides follow.
       apiBase: '/api/v1',
     },
   },
@@ -40,7 +47,7 @@ export default defineNuxtConfig({
   // must include /api to preserve the full /api/v1/... path Rails expects.
   nitro: {
     devProxy: {
-      '/api': { target: 'http://localhost:3000/api', changeOrigin: true },
+      '/api': { target: `${BACKEND_URL}/api`, changeOrigin: true },
     },
   },
 

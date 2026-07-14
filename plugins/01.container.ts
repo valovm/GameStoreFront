@@ -21,8 +21,10 @@ export default defineNuxtPlugin((nuxtApp) => {
   const storage = new LocalSessionStorage()
 
   const httpClient = createHttpClient({
-    // Server talks to the backend directly; client goes through the dev proxy.
-    baseURL: import.meta.server ? config.apiInternalBase : config.public.apiBase,
+    // The `/api/v1` path lives in one place — `public.apiBase`. The browser uses
+    // it same-origin; the server prefixes it with the backend origin (backendUrl)
+    // to call the backend directly.
+    baseURL: import.meta.server ? config.backendUrl + config.public.apiBase : config.public.apiBase,
     getToken: () => store.token,
     // A 401 means the token is dead — drop the session so the guard bounces
     // the user back to /login.
